@@ -26,7 +26,7 @@ const nextConfig = {
       //Prevent massive icon imports
     config.resolve.alias = {
       ...config.resolve.alias,
-      "@mui/icons-material": false,
+      "@mui/icons-material$": false,
     };
 
     return config;
