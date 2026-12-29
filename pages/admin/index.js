@@ -4,23 +4,22 @@ import SideBar from '../../components/Sidebar'
 import style from "../../styles/dashboard.module.css"
 import Head from 'next/head'
 import authenticatedRoute from '../../components/AuthenticatedRoute'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import Table from '../../components/Table'
-import axios from "axios"
-import { BASE_URL } from '../../lib/constants'
+import { adminGet } from '../../lib/adminApi'
 
 function Dashboard() {
   const [users, setUsers] = useState([])
   const { auth } = useSelector((state) => state);
   const userObj = auth?.user;
+  const dispatch = useDispatch()
   const [reservation, setReservation] = useState([]);
 
 
   useEffect(() => {
-    axios
-      .get(`${BASE_URL}/api/user`)
-      .then((response)=>{
-        setUsers(response.data?.user)
+    adminGet('/api/user', auth?.token, dispatch)
+      .then((data)=>{
+        setUsers(data?.user || [])
       })
       .catch((e)=>{
         console.log(e)
@@ -30,10 +29,9 @@ function Dashboard() {
   }, [])
 
     useEffect(() => {
-    axios
-      .get(`${BASE_URL}/api/spaces`)
-      .then((response)=>{
-        setReservation(response.data?.reservation)
+    adminGet('/api/spaces/reserve', auth?.token, dispatch)
+      .then((data)=>{
+        setReservation(data?.user || [])
       })
       .catch((e)=>{
         console.log(e)
@@ -74,7 +72,7 @@ function Dashboard() {
     {title: "Name", field: "name"},
     {title: "Email", field: "email"},
     {title: "Amount", field: "amount"},
-    {title: "PlanName", field: "planName", render:rowData => (rowData.plan)?.toUpperCase()},
+    {title: "PlanName", field: "planName", render:rowData => (rowData.planName)?.toUpperCase()},
     {title: "Date", field: "date"},
     {title: "Joined on", field: "createdAt", type: "datetime"},
   ]
@@ -108,7 +106,7 @@ function Dashboard() {
         </div>
         <div className={style.container}>
           <h2>Reservation Table</h2>
-          <Table title={"Reservations"} reservationTitle={reservationTitle} tableData={reservation} deletePost={deleteRegisteredUser} view={viewUser} showModal={editUser} />
+          <Table title={"Reservations"} tableTitle={reservationTitle} tableData={reservation} deletePost={deleteRegisteredUser} view={viewUser} showModal={editUser} />
 
         </div>
         </div>
