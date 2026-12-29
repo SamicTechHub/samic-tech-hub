@@ -200,8 +200,17 @@
 
 
 
+/* Links shown only in the hamburger menu */
+.mobileNavLink {
+  display: none;
+}
+
 /* Mobile Styles */
 @media (max-width: 768px) {
+  .mobileNavLink {
+    display: block;
+  }
+
   .hamburger {
     display: flex;
   }
