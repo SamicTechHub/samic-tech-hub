@@ -223,6 +223,7 @@ const [formData, setFormData] = useState({});
               inputLabel={"Password"}
               placeholder={"• • • • • • • • • •"}
               type={"password"}
+              showToggle
             />
             <SelectInput
               label={"Preferred Stack"}

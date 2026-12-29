@@ -67,7 +67,7 @@ function AdminLogin() {
                 <p>Sign in to continue your session . . .</p>
                 <form>
                     <TextInputField value={formData.username} onchange={(e)=>setFormData({...formData, username: e.target.value})} inputLabel={"Email Address"} placeholder={"example@gmail.com"} type={"email"} />
-                    <TextInputField value={formData.password} onchange={(e)=>setFormData({...formData, password: e.target.value})} inputLabel={"Password"} placeholder={"• • • • • • • • • •"} type={"password"} />
+                    <TextInputField value={formData.password} onchange={(e)=>setFormData({...formData, password: e.target.value})} inputLabel={"Password"} placeholder={"• • • • • • • • • •"} type={"password"} showToggle />
                     <SubmitBtn actionText={"Sign In"} clicked={clicked} action={adminLogin} />
                 </form>
             </div>

@@ -126,6 +126,41 @@
     border-radius: 3px;
 }
 
+.passwordWrapper{
+    position: relative;
+}
+
+.inputGroup .passwordWrapper input{
+    width: 100%;
+    padding-right: 5rem;
+}
+
+/* Hide Edge's built-in eye so there is only one */
+.passwordWrapper input::-ms-reveal{
+    display: none;
+}
+
+.eyeToggle{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.eyeToggle:hover,
+.eyeToggle:focus-visible{
+    color: var(--priColor);
+}
+
 .inputGroup select{
     padding: 1.5rem;
     outline: none;
