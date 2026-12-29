@@ -3,21 +3,20 @@ import DashboardWrapper from '../../components/DashboardWrapper';
 import style from "../../styles/dashboard.module.css";
 import Head from 'next/head';
 import authenticatedRoute from '../../components/AuthenticatedRoute';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Table from '../../components/Table';
-import axios from "axios";
-import { BASE_URL } from '../../lib/constants';
+import { adminGet } from '../../lib/adminApi';
 
 function Dashboard() {
   const [users, setUsers] = useState([]);
   const { auth } = useSelector((state) => state);
   const userObj = auth?.user;
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    axios
-      .get(`${BASE_URL}/spaces/reserve`)
-      .then((response) => {
-        setUsers(response.data?.user || []); // fallback to empty array
+    adminGet('/api/spaces/reserve', auth?.token, dispatch)
+      .then((data) => {
+        setUsers(data?.user || []); // fallback to empty array
       })
       .catch((e) => {
         console.log(e);
@@ -73,4 +72,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;
+export default authenticatedRoute(Dashboard);

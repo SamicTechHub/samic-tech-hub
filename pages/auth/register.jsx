@@ -65,21 +65,30 @@ const [formData, setFormData] = useState({});
     setClicked(true);
     // console.log(formData);
 
+    const showSuccess = () => {
+      setClicked(false);
+      toast.success("Registration Successful");
+      setTimeout(() => {
+        router.push("/");
+      }, 3000);
+    };
+
     axios
       .post(`${BASE_URL}/api/user/signup`, formData)
       .then((response) => {
-        setClicked(false);
-        toast.success(response.data?.message);
 
            //  Save token & mark user as registered
         if (response.data?.token) {
           dispatch(addToken(response.data.token));
         }
-        setTimeout(() => {
-          router.push("/");
-        }, 3000);
+        showSuccess();
       })
       .catch((err) => {
+        // The account is saved before the email is sent, so this is still a successful sign-up
+        if (err.response?.data?.message === "Failed to send confirmation email") {
+          showSuccess();
+          return;
+        }
         toast.error(err.response?.data?.message);
         setClicked(false);
       });
@@ -214,6 +223,7 @@ const [formData, setFormData] = useState({});
               inputLabel={"Password"}
               placeholder={"• • • • • • • • • •"}
               type={"password"}
+              showToggle
             />
             <SelectInput
               label={"Preferred Stack"}

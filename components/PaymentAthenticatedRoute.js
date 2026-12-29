@@ -5,7 +5,6 @@ import React, {useEffect, useState} from "react";
 import {useSelector, useDispatch} from "react-redux";
 import jwt from "jsonwebtoken"
 import { addToken, clearToken, logInRedirect, logOut, logOutFalse } from "../redux/slices/authSlice";
-import { generateToken } from "../lib/generateToken";
 import { useEffectCleanUp } from "../lib/func";
 import { BASE_URL } from "../lib/constants";
 

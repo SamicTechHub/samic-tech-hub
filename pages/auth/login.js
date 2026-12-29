@@ -60,14 +60,15 @@ function Login() {
               placeholder={"example@gmail.com"}
               type={"email"}
               value={emailAddress}
-              onChange={(e) => setEmailAddress(e.target.value)}
+              onchange={(e) => setEmailAddress(e.target.value)}
             />
             <TextInputField
               inputLabel={"Password"}
               placeholder={"• • • • • • • • • •"}
               type={"password"}
+              showToggle
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onchange={(e) => setPassword(e.target.value)}
             />
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
